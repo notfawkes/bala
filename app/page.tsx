@@ -79,7 +79,7 @@ import {
           </p>
           <div>
             <Image
-              src="/images/SIES-School.avif"
+              src="/images/SIES-School.png"
               alt="startup template"
               width={500}
               height={500}
