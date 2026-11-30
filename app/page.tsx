@@ -183,18 +183,21 @@ export default function Page() {
   }, []);
 
   useEffect(() => {
+    // Disable preloader animation on mobile screens (< 768px)
+    if (typeof window !== "undefined" && window.innerWidth < 768) {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
     const img = new window.Image();
     img.src = "/images/hero.jpg";
     img.decode().then(() => setHeroReady(true));
   }, []);
 
   const handleFreeze = useCallback((_?: boolean) => {
-    if (heroReady) setLoading(false);
-  }, [heroReady]);
-
-  if (loading) {
-    return <Preloader onFreeze={handleFreeze} />;
-  }
+    setLoading(false);
+  }, []);
 
 function ExperienceHeading() {
   const wrapperRef = useRef<HTMLDivElement | null>(null);
@@ -233,7 +236,7 @@ function ExperienceHeading() {
       </motion.svg>
 
       {/* TEXT */}
-      <h1 className="relative z-10 text-4xl md:text-6xl font-bold">
+      <h1 className="relative z-10 text-4xl md:text-6xl font-bold font-nimbus" style={{ fontFamily: 'var(--font-myfont), "Tan Nimbus", serif' }}>
         Experience
       </h1>
     </div>
@@ -243,11 +246,13 @@ function ExperienceHeading() {
 
   return (
     <div className="relative min-h-dvh w-full overflow-x-clip">
+      {loading && <Preloader onFreeze={handleFreeze} />}
       <section
         id="home"
-        className="relative min-h-dvh w-full text-white bg-cover bg-center bg-no-repeat bg-hero"
+        className="relative min-h-dvh w-full text-white bg-cover bg-center bg-no-repeat bg-hero font-nimbus"
         style={{
           backgroundImage: 'url("/images/hero.jpg")',
+          fontFamily: 'var(--font-myfont), "Tan Nimbus", serif',
         }}
       >
 

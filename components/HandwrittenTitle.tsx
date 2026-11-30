@@ -52,8 +52,8 @@ function HandWrittenTitle({
             </div>
             <div className="relative text-center z-10 flex flex-col items-center justify-center">
                 <motion.h1
-                    className="text-4xl md:text-6xl text-black dark:text-foreground tracking-tighter flex items-center gap-2"
-                    style={{ opacity }}
+                    className="text-4xl md:text-6xl text-black dark:text-foreground tracking-tight flex items-center gap-2 font-nimbus"
+                    style={{ opacity, fontFamily: 'var(--font-myfont), "Tan Nimbus", serif' }}
                 >
                     {title}
                 </motion.h1>

@@ -12,6 +12,12 @@ export default function Preloader({ onFreeze }: Props) {
   const [fadeOut, setFadeOut] = useState(false);
 
   useEffect(() => {
+    // Only initialize and play loader video if on PC / desktop screen (>= 768px)
+    if (typeof window !== "undefined" && window.innerWidth < 768) {
+      onFreeze();
+      return;
+    }
+
     const video = videoRef.current;
     if (!video) return;
 
@@ -24,14 +30,22 @@ export default function Preloader({ onFreeze }: Props) {
     };
 
     video.addEventListener("timeupdate", handleTimeUpdate);
+
+    // Fallback safety timeout if video autoplay fails or takes too long
+    const timeout = setTimeout(() => {
+      setFadeOut(true);
+      onFreeze();
+    }, 4500);
+
     return () => {
       video.removeEventListener("timeupdate", handleTimeUpdate);
+      clearTimeout(timeout);
     };
   }, [onFreeze]);
 
   return (
     <motion.div
-      className="fixed inset-0 z-[9999]"
+      className="hidden md:block fixed inset-0 z-[9999]"
       initial={{ opacity: 1 }}
       animate={{ opacity: fadeOut ? 0 : 1 }}
       transition={{ duration: 0.6, ease: "easeOut" }}
