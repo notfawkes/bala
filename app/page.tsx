@@ -4,7 +4,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { Navbar } from "@/components/ui/mini-navbar";
 import { LogoLoop } from "@/components/ui/LogoLoop";
 import Preloader from "@/components/Preloader";
-import { ScrollTriggered } from "@/components/ui/stack-card";
+import { ExperienceCards } from "@/components/ExperienceCards";
 import { motion, useScroll, useTransform } from "framer-motion";
 import FuzzyCritterFooter from "@/components/ui/fuzzy-critter-footer";
 import {LinkPreview} from "@/components/ui/LinkPreview";
@@ -12,10 +12,7 @@ import { HandWrittenTitle } from "@/components/HandwrittenTitle";
 import { Timeline } from "@/components/ui/TimelineEntry";
 import Image from "next/image";
 import { Analytics } from '@vercel/analytics/next';
-import { HoverSlider,
-  HoverSliderImage,
-  HoverSliderImageWrap,
-  TextStaggerHover } from "@/components/animated-slideshow"
+import { ProjectDeck, type Project } from "@/components/ui/scroll-stacking-cards";
 import {
   Twitter,
   Linkedin,
@@ -34,40 +31,40 @@ import {
     Hello, This is Bala Sudalaimuthu here!!
   `;
 
-  const SLIDES = [
-  {
-    id: "slide-1",
-    title: "Mallu Magic",
-    imageUrl:
-      "/images/Mallu-Magic.png",
-    href: "projects/mallu-magic",
-    target: "_blank",
-  },
-  {
-    id: "slide-2",
-    title: "Delhigrubs",
-    imageUrl:
-      "/images/Delhi-grubs.png",
-    href: "projects/Delhigrubs",
-    target: "_blank",
-  },
-  {
-    id: "slide-6",
-    title: "ACM-SIGAI-Web",
-    imageUrl:
-      "/images/ACM-Web.png",
-    href: "projects/ACM-Web",
-    target: "_blank",
-  },
-  {
-    id: "slide-3",
-    title: "ACM-SIGAI-App",
-    imageUrl:
-      "/images/ACM-App.png",
-    href: "projects/ACM-App",
-    target: "_blank",
-  },
-]
+  const PROJECTS: Project[] = [
+    {
+      name: "Mallu Magic",
+      summary: "Inventory and order management system with a rich, interactive frontend interface.",
+      url: "https://ims-frontend-nu.vercel.app/",
+      display: "ims-frontend-nu.vercel.app",
+      image: "/images/Mallu-Magic.png",
+      accent: "#E11D48",
+    },
+    {
+      name: "Delhigrubs",
+      summary: "Gourmet meal and food delivery platform with curated recipes and ordering.",
+      url: "https://fit-meat.vercel.app/",
+      display: "fit-meat.vercel.app",
+      image: "/images/Delhi-grubs.png",
+      accent: "#D97706",
+    },
+    {
+      name: "ACM-SIGAI Web",
+      summary: "Official portal for TCET ACM-SIGAI chapter featuring events, team members, and blogs.",
+      url: "https://acm-sigai.vercel.app/",
+      display: "acm-sigai.vercel.app",
+      image: "/images/ACM-Web.png",
+      accent: "#2563EB",
+    },
+    {
+      name: "ACM-SIGAI App",
+      summary: "Mobile community application for student engagement, event alerts, and tech updates.",
+      url: "https://github.com/Bala141203/ACM-SIGAI-App",
+      display: "github.com/Bala141203/ACM-SIGAI-App",
+      image: "/images/ACM-App.png",
+      accent: "#7C3AED",
+    },
+  ];
 
   const data = [
     {
@@ -172,17 +169,6 @@ const draw = {
   },
 };
 
-const portfolioData = [
-  {
-    title: "Branding",
-    projects: [
-      { id: "1", image: "https://plus.unsplash.com/premium_photo-1723489242223-865b4a8cf7b8?q=80&w=2670&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D$0", title: "Lumnia" },
-      { id: "2", image: "https://i.pinimg.com/1200x/99/ca/5c/99ca5cf82cf12df8801f7b2bef38d325.jpg", title: "Prism" },
-      { id: "3", image: "https://i.pinimg.com/736x/7c/15/39/7c1539cf7ff0207cb49ce0d338de1e5f.jpg", title: "Vertex" },
-    ]
-  }
-]
-
 export default function Page() {
   const [loading, setLoading] = useState(true);
   const [heroReady, setHeroReady] = useState(false);
@@ -210,8 +196,6 @@ export default function Page() {
     return <Preloader onFreeze={handleFreeze} />;
   }
 
-  if (loading) return <Preloader onFreeze={() => setLoading(false)}/>;
-
 function ExperienceHeading() {
   const wrapperRef = useRef<HTMLDivElement | null>(null);
 
@@ -222,7 +206,7 @@ function ExperienceHeading() {
 
   const pathLength = useTransform(scrollYProgress, [0, 1], [0, 1]);
   const opacity = useTransform(scrollYProgress, [0, 0.15], [0, 1]);
-<Analytics />
+
   return (
     <div
       ref={wrapperRef}
@@ -258,7 +242,7 @@ function ExperienceHeading() {
 
 
   return (
-    <div className="relative min-h-dvh w-full overflow-hidden">
+    <div className="relative min-h-dvh w-full overflow-x-clip">
       <section
         id="home"
         className="relative min-h-dvh w-full text-white bg-cover bg-center bg-no-repeat bg-hero"
@@ -373,53 +357,24 @@ function ExperienceHeading() {
 </section>
 
 
-      {/* PROJECTS / TESTIMONIALS SECTION */}
-<section id="project" ref={projectRef} className="min-h-dvh bg-background text-foreground px-6 md:px-12">
-  <div className="flex justify-center pt-12 pb-8 text-primary">
-    <HandWrittenTitle title="Projects" />
-  </div>
-    <HoverSlider className="p-6 md:px-12 bg-background text-foreground">
-      <div className="flex flex-wrap items-center justify-evenly gap-6 md:gap-12">
-        <div className="flex  flex-col space-y-2 md:space-y-4   ">
-          {SLIDES.map((slide, index) => (
-            <TextStaggerHover
-              key={slide.title}
-              index={index}
-              className="cursor-pointer text-4xl font-bold uppercase tracking-tighter"
-              text={slide.title}
-            />
-          ))}
+      {/* PROJECTS SECTION */}
+      <section id="project" ref={projectRef} className="relative w-full bg-background text-foreground">
+        <div className="flex justify-center pt-20 pb-4 text-primary">
+          <HandWrittenTitle title="Projects" />
         </div>
-        <HoverSliderImageWrap className="bg-background">
-          {SLIDES.map((slide, index) => (
-            <div key={slide.id} className="  ">
-              <HoverSliderImage
-                index={index}
-                src={slide.imageUrl}
-                href={slide.href as "_self" | "_blank" | undefined}
-                alt={slide.title}
-                className="size-full max-h-96 object-cover"
-                loading="eager"
-                decoding="async"
-              />
-            </div>
-          ))}
-        </HoverSliderImageWrap>
-      </div>
-    </HoverSlider>
-</section>
-
-
-
+        <ProjectDeck projects={PROJECTS} ground="#EBD5AB" />
+      </section>
 
 <section
   id="experience"
   ref={experienceRef}
-  className="min-h-dvh flex flex-col items-center justify-start px-6 md:px-12 py-32 bg-background text-foreground relative"
+  className="min-h-dvh flex flex-col items-center justify-start px-6 md:px-12 py-24 bg-background text-foreground relative"
 >
-  <HandWrittenTitle title="Experience" />
+  <div className="flex justify-center mb-10 text-primary">
+    <HandWrittenTitle title="Experience" />
+  </div>
 
-  <ScrollTriggered />
+  <ExperienceCards />
 </section>
 
 
@@ -428,6 +383,7 @@ function ExperienceHeading() {
       name="Bala Sudalaimuthu"
       tagline="AI Application Engineer & Full-Stack Developer."
     />
+    <Analytics />
     </div>
   );
 }
