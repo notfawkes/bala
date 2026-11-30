@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import StickerPeel from '../../components/ui/StickerPeel'
-import { Navbar } from "../../components/ui/mini-navbar"
+import StickerPeel from "@/components/ui/StickerPeel";
+import { Navbar } from "@/components/ui/mini-navbar";
 import { useState } from 'react';
 
 export default function JtTechPage() {

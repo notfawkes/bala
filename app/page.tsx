@@ -1,21 +1,21 @@
 "use client";
 
 import { useState, useEffect, useRef, useCallback } from "react";
-import { Navbar } from "./components/ui/mini-navbar";
-import { LogoLoop } from "./components/ui/LogoLoop";
-import Preloader from "./components/Preloader";
-import { ScrollTriggered } from "./components/ui/stack-card";
+import { Navbar } from "@/components/ui/mini-navbar";
+import { LogoLoop } from "@/components/ui/LogoLoop";
+import Preloader from "@/components/Preloader";
+import { ScrollTriggered } from "@/components/ui/stack-card";
 import { motion, useScroll, useTransform } from "framer-motion";
-import { Footer } from "./components/ui/modem-animated-footer";
-import {LinkPreview} from "./components/ui/LinkPreview";
-import { HandWrittenTitle } from "./components/HandwrittenTitle";
-import { Timeline } from "./components/ui/TimelineEntry";
+import FuzzyCritterFooter from "@/components/ui/fuzzy-critter-footer";
+import {LinkPreview} from "@/components/ui/LinkPreview";
+import { HandWrittenTitle } from "@/components/HandwrittenTitle";
+import { Timeline } from "@/components/ui/TimelineEntry";
 import Image from "next/image";
 import { Analytics } from '@vercel/analytics/next';
 import { HoverSlider,
   HoverSliderImage,
   HoverSliderImageWrap,
-  TextStaggerHover } from "./components/animated-slideshow"
+  TextStaggerHover } from "@/components/animated-slideshow"
 import {
   Twitter,
   Linkedin,
@@ -423,8 +423,10 @@ function ExperienceHeading() {
 </section>
 
 
-    <Footer
-      brandName="Bala"
+    <FuzzyCritterFooter
+      wordmark="BALA"
+      name="Bala Sudalaimuthu"
+      tagline="AI Application Engineer & Full-Stack Developer."
     />
     </div>
   );

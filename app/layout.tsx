@@ -1,8 +1,7 @@
 import "./globals.css";
 import localFont from "next/font/local";
 
-import { SmoothCursor } from "./components/ui/smooth-cursor";
-import ScrollToHash from "./components/ScrollToHash";
+import ScrollToHash from "@/components/ScrollToHash";
 
 const myFont = localFont({
   src: [
@@ -39,7 +38,6 @@ export default function RootLayout({
   return (
     <html lang="en" className={myFont.variable}>
       <body suppressHydrationWarning className="relative overflow-x-hidden">
-        <SmoothCursor />
         <ScrollToHash />
         {children}
       </body>
